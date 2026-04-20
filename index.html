@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Encryption Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css"/>
+  <!-- CryptoJS (AES, SHA256, enc.*) -->
+  <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.2.0/crypto-js.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🔐 Web Encryption Tool</h1>
+      <p class="subtitle">Single‑page app to Encrypt / Decrypt / Hash text</p>
+    </header>
+
+    <main class="card">
+      <section class="form-grid">
+        <div class="field">
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm" aria-describedby="algHelp">
+            <option value="" selected disabled>— Select an algorithm —</option>
+            <option value="caesar">Caesar Cipher</option>
+            <option value="aes">AES (passphrase)</option>
+            <option value="base64">Base64</option>
+            <option value="sha256">SHA-256 (Hash)</option>
+          </select>
+          <small id="algHelp" class="muted">Pick at least one. Hashing is one-way only.</small>
+        </div>
+
+        <div class="field">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="encrypt" selected>Encrypt</option>
+            <option value="decrypt">Decrypt</option>
+          </select>
+        </div>
+
+        <div class="field conditional" id="caesarGroup">
+          <label for="shift">Shift (Caesar)</label>
+          <input id="shift" type="number" value="3" min="-25" max="25" />
+        </div>
+
+        <div class="field conditional" id="aesGroup">
+          <label for="passphrase">Passphrase (AES)</label>
+          <input id="passphrase" type="password" placeholder="Enter a strong passphrase"/>
+        </div>
+      </section>
+
+      <section class="io-grid">
+        <div class="field">
+          <label for="input">Input</label>
+          <textarea id="input" rows="6" placeholder="Type or paste your text here..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="output">Output</label>
+          <textarea id="output" rows="6" readonly placeholder="Result will appear here..."></textarea>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="runBtn" class="btn primary">Run</button>
+        <button id="copyBtn" class="btn">Copy Output</button>
+        <button id="clearBtn" class="btn subtle">Clear</button>
+      </div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+
+      <details class="details">
+        <summary>Notes & Tips</summary>
+        <ul>
+          <li><strong>Caesar</strong> and <strong>Base64</strong> are not secure for sensitive data.</li>
+          <li><strong>AES</strong> uses CryptoJS with a random salt/IV derived from your passphrase.</li>
+          <li><strong>SHA‑256</strong> is a one‑way hash &mdash; decryption is not possible.</li>
+        </ul>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>© Encryption Tool by Wahaaj Tauqir</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
